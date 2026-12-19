@@ -104,6 +104,17 @@
             transform: translateY(-2px);
         }
 
+        .button-outline {
+            background: transparent;
+            color: var(--turquoise-dark);
+            border: 2px solid var(--turquoise-dark);
+        }
+
+        .button-outline:hover {
+            background: var(--turquoise-light);
+            color: var(--turquoise-dark);
+        }
+
         a:focus-visible,
         button:focus-visible,
         input:focus-visible,
@@ -215,25 +226,28 @@
             font-size: 14px;
         }
 
-        /* Демонстрация интерфейса */
+        /* Слайдер скриншотов */
 
-        .dashboard {
+        .slider-card {
             background: var(--cream);
             border: 1px solid rgba(38, 61, 57, 0.08);
             border-radius: 24px;
-            padding: 28px;
+            padding: 24px;
             box-shadow: 0 20px 60px rgba(58, 65, 53, 0.10);
+            max-width: 420px;
+            width: 100%;
+            margin: 0 auto;
         }
 
-        .dashboard-header {
+        .slider-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            margin-bottom: 24px;
+            margin-bottom: 18px;
         }
 
-        .dashboard-header strong {
+        .slider-header strong {
             font-size: 18px;
         }
 
@@ -243,69 +257,109 @@
             padding: 5px 10px;
             border-radius: 8px;
             font-size: 11px;
-        }
-
-        .dashboard-total {
-            margin-bottom: 25px;
-        }
-
-        .dashboard-total span {
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .total-time {
-            font-size: 40px;
-            font-weight: bold;
-            letter-spacing: -1.5px;
-        }
-
-        .task {
-            margin-bottom: 21px;
-        }
-
-        .task-heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 8px;
-            font-size: 13px;
-        }
-
-        .task-heading strong {
             white-space: nowrap;
         }
 
-        .progress {
-            height: 8px;
-            background: #E8E8DF;
-            border-radius: 10px;
+        .slider-viewport {
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 16px;
+            background: var(--sand);
+            scrollbar-width: none;
+        }
+
+        .slider-viewport::-webkit-scrollbar {
+            display: none;
+        }
+
+        .slider-track {
+            display: flex;
+        }
+
+        .slide {
+            flex: 0 0 100%;
+            scroll-snap-align: center;
+            background: var(--cream);
+            border-radius: 16px;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
 
-        .progress-fill {
-            height: 100%;
-            border-radius: 10px;
+        .slide img {
+            width: 100%;
+            height: 460px;
+            object-fit: contain;
+            object-position: top center;
+            background: var(--sand);
+            display: block;
         }
 
-        .dashboard-footer {
+        .slide figcaption {
+            padding: 12px 14px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text);
+            text-align: center;
+            min-height: 56px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding-top: 17px;
-            margin-top: 10px;
+            justify-content: center;
             border-top: 1px solid var(--border);
-            color: var(--muted);
-            font-size: 12px;
+            background: var(--cream);
         }
 
-        .status-dot {
-            width: 9px;
-            height: 9px;
+        .slider-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .slider-btn {
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
-            background: var(--turquoise);
-            flex-shrink: 0;
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--turquoise-dark);
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .slider-btn:hover {
+            background: var(--turquoise-light);
+            border-color: var(--turquoise);
+        }
+
+        .slider-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .slider-dot {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border: none;
+            border-radius: 999px;
+            background: #D8D2C7;
+            cursor: pointer;
+            transition: width 0.2s, background 0.2s;
+        }
+
+        .slider-dot.active {
+            width: 26px;
+            background: var(--turquoise-dark);
         }
 
         /* Как это работает */
@@ -347,7 +401,8 @@
             grid-template-columns: repeat(2, 1fr);
             gap: 22px;
         }
-.feature-card {
+
+        .feature-card {
             background: var(--cream);
             border-radius: 20px;
             padding: 32px;
@@ -367,11 +422,67 @@
             font-weight: bold;
         }
 
-        /* Честно */
+        /* Болевая точка */
 
-        .honest-section {
-            padding-top: 0;
+        .pain-section {
+            background: var(--cream);
         }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 26px;
+        }
+
+        .pain-card {
+            background: var(--sand);
+            border-radius: 20px;
+            padding: 26px;
+            border-top: 4px solid var(--turquoise);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .pain-part-label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--turquoise-dark);
+        }
+
+        .pain-problem p {
+            color: var(--text);
+            font-weight: bold;
+            font-size: 16px;
+            line-height: 1.45;
+        }
+
+        .pain-data p,
+        .pain-action p {
+            font-size: 15px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .pain-action {
+            padding-top: 12px;
+            margin-top: auto;
+            border-top: 1px dashed var(--border);
+        }
+
+        .pain-note {
+            max-width: 780px;
+            font-size: 14.5px;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        /* Честно */
 
         .honest-block {
             padding: 50px;
@@ -452,9 +563,15 @@
         }
 
         .price-note {
-            margin-top: 18px;
+            margin-top: 20px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            background: var(--turquoise-light);
+            color: var(--turquoise-dark);
             text-align: center;
-            font-size: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 1.4;
         }
 
         /* Контактная форма */
@@ -468,6 +585,13 @@
 
         .contact-description {
             font-size: 18px;
+            margin-bottom: 24px;
+        }
+
+        .contact-direct {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         form {
@@ -518,6 +642,13 @@
             width: 100%;
         }
 
+        .form-hint {
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
+        }
+
         /* Подвал */
 
         footer {
@@ -540,6 +671,12 @@
 
         /* Адаптивность */
 
+        @media (max-width: 950px) {
+            .pain-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 850px) {
 
             .hero-inner,
@@ -557,8 +694,8 @@
                 padding: 60px 0;
             }
 
-            .dashboard {
-                max-width: 550px;
+            .slider-card {
+                max-width: 420px;
                 width: 100%;
                 margin: 0 auto;
             }
@@ -596,9 +733,13 @@
 
             .feature-card,
             .price-card,
-            .dashboard,
+            .slider-card,
             form {
                 padding: 23px;
+            }
+
+            .slide img {
+                height: 420px;
             }
 
             .honest-block {
@@ -610,6 +751,14 @@
             }
 
             .hero .button {
+                width: 100%;
+            }
+
+            .contact-direct {
+                flex-direction: column;
+            }
+
+            .contact-direct .button {
                 width: 100%;
             }
 
@@ -625,7 +774,9 @@
                 scroll-behavior: auto;
             }
 
-            .button {
+            .button,
+            .slider-btn,
+            .slider-dot {
                 transition: none;
             }
 
@@ -649,6 +800,7 @@
             <nav aria-label="Основная навигация">
                 <a href="#how">Как работает</a>
                 <a href="#features">Возможности</a>
+                <a href="#pain">Болевая точка</a>
                 <a href="#pricing">Стоимость</a>
                 <a href="#contact">Контакты</a>
             </nav>
@@ -690,68 +842,38 @@
                     </p>
                 </div>
 
-                <div class="dashboard" aria-label="Пример отчёта о рабочем времени">
+                <div class="slider-card" aria-label="Примеры экранов трекера">
 
-                    <div class="dashboard-header">
+                    <div class="slider-header">
                         <strong>Мой рабочий день</strong>
                         <span class="dashboard-label">Пример отчёта</span>
                     </div>
 
-                    <div class="dashboard-total">
-                        <span>Всего времени за день</span>
-                        <div class="total-time">7 ч 35 мин</div>
-                    </div>
-<div class="task">
-                        <div class="task-heading">
-                            <span>Подбор туров</span>
-                            <strong>3 ч 20 мин</strong>
-                        </div>
-                        <div class="progress">
-                            <div class="progress-fill"
-                                 style="width: 44%; background: #168F85;">
-                            </div>
+                    <div class="slider-viewport" id="sliderViewport" aria-live="polite">
+                        <div class="slider-track">
+
+                            <figure class="slide">
+                                <img src="slide-1.png" alt="Главный экран: общий отчёт за период и список клиентов">
+                                <figcaption>Общий отчёт: день, месяц, год и всё время</figcaption>
+                            </figure>
+
+                            <figure class="slide">
+                                <img src="slide-2.png" alt="Карточки клиентов, архив и выгрузка отчёта в Excel">
+                                <figcaption>Карточки клиентов, архив и выгрузка в Excel</figcaption>
+                            </figure>
+
+                            <figure class="slide">
+                                <img src="slide-3.png" alt="Список видов работ в трекере">
+                                <figcaption>Фиксированный список задач: от подбора тура до сбора отзывов</figcaption>
+                            </figure>
+
                         </div>
                     </div>
 
-                    <div class="task">
-                        <div class="task-heading">
-                            <span>Переписка с клиентами</span>
-                            <strong>2 ч 15 мин</strong>
-                        </div>
-                        <div class="progress">
-                            <div class="progress-fill"
-                                 style="width: 30%; background: #60B7AA;">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="task">
-                        <div class="task-heading">
-                            <span>Бронирование</span>
-                            <strong>1 ч 30 мин</strong>
-                        </div>
-                        <div class="progress">
-                            <div class="progress-fill"
-                                 style="width: 20%; background: #CDB58D;">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="task">
-                        <div class="task-heading">
-                            <span>Сбор отзывов</span>
-                            <strong>30 мин</strong>
-                        </div>
-                        <div class="progress">
-                            <div class="progress-fill"
-                                 style="width: 6%; background: #A4C8BF;">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="dashboard-footer">
-                        <span class="status-dot" aria-hidden="true"></span>
-                        Время по каждой задаче — в одном месте
+                    <div class="slider-controls">
+                        <button type="button" class="slider-btn" id="prevSlide" aria-label="Предыдущий слайд">‹</button>
+                        <div class="slider-dots" id="sliderDots" aria-label="Выбор слайда"></div>
+                        <button type="button" class="slider-btn" id="nextSlide" aria-label="Следующий слайд">›</button>
                     </div>
 
                 </div>
@@ -793,7 +915,7 @@
 
                     <article class="step-card">
                         <div class="step-number">3</div>
-                        <h3>Нажмите «Пуск / Пауза»</h3>
+                        <h3>Нажмите «Старт / Пауза»</h3>
                         <p>
                             Запустите таймер в начале работы и поставьте
                             его на паузу, когда закончите или отвлечётесь.
@@ -865,6 +987,107 @@
             </div>
         </section>
 
+        <!-- Болевая точка -->
+
+        <section class="pain-section" id="pain">
+            <div class="container">
+
+                <h2>Болевая точка: <span class="accent">где трекер меняет решения</span></h2>
+
+                <p class="section-description">
+                    Трекер — это не просто «часы». Это данные, с которыми вы
+                    перестанете работать вслепую и сможете принимать
+                    осознанные решения о цене, времени и клиентах.
+                </p>
+
+                <div class="pain-grid">
+
+                    <article class="pain-card">
+                        <div class="pain-problem">
+                            <span class="pain-part-label">Проблема</span>
+                            <p>
+                                Тратите часы на подбор, а клиент уходит
+                                с готовым подбором к конкуренту.
+                            </p>
+                        </div>
+                        <div class="pain-data">
+                            <span class="pain-part-label">Что покажет трекер</span>
+                            <p>
+                                Сколько времени реально ушло на подбор
+                                по этому клиенту.
+                            </p>
+                        </div>
+                        <div class="pain-action">
+                            <span class="pain-part-label">Что вы сможете сделать</span>
+                            <p>
+                                Обоснованно ввести депозит за подбор или
+                                платный «глубокий поиск» — с цифрами
+                                на руках, а не «на глаз».
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="pain-card">
+                        <div class="pain-problem">
+                            <span class="pain-part-label">Проблема</span>
+                            <p>
+                                Непонятно, какой вид работы съедает
+                                весь день.
+                            </p>
+                        </div>
+                        <div class="pain-data">
+                            <span class="pain-part-label">Что покажет трекер</span>
+                            <p>
+                                Рейтинг задач по времени — переписка,
+                                бронирование, сбор отзывов, повторные итерации.
+                            </p>
+                        </div>
+                        <div class="pain-action">
+                            <span class="pain-part-label">Что вы сможете сделать</span>
+                            <p>
+                                Увидеть убыточные действия и либо
+                                автоматизировать их, либо ввести стоп-лист
+                                бесплатных повторных итераций.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="pain-card">
+                        <div class="pain-problem">
+                            <span class="pain-part-label">Проблема</span>
+                            <p>
+                                «Быстрые» и «сложные» клиенты приносят
+                                одинаковый чек, а времени требуют по-разному.
+                            </p>
+                        </div>
+                        <div class="pain-data">
+                            <span class="pain-part-label">Что покажет трекер</span>
+                            <p>
+                                Сколько времени ушло на каждого клиента
+                                за день, месяц, год.
+                            </p>
+                        </div>
+                        <div class="pain-action">
+                            <span class="pain-part-label">Что вы сможете сделать</span>
+                            <p>
+                                Разделить услуги по времени и продавать их
+                                по разной цене — или вежливо отказаться
+                                от тех, кто съедает больше, чем приносит.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+                <p class="pain-note">
+                    Трекер не меняет вашу работу автоматически. Он показывает,
+                    куда уходит время, — а решение, что с этим делать,
+                    остаётся за вами.
+                </p>
+
+            </div>
+        </section>
+
         <!-- Честно -->
 
         <section class="honest-section">
@@ -914,9 +1137,10 @@
 
                 <div class="price-card">
 
-                    <div class="price">2 500 ₽</div>
+                    <div class="price">3 000 ₽</div>
                     <p class="price-subtitle">Доступ навсегда</p>
-<ul>
+
+                    <ul>
                         <li>Учёт времени по клиентам и задачам</li>
                         <li>Статистика по рабочим периодам</li>
                         <li>Архив клиентов</li>
@@ -930,7 +1154,8 @@
                     </a>
 
                     <p class="price-note">
-                        Настройка цвета и списка задач оплачивается отдельно.
+                        Настройка цвета под ваш фирменный стиль
+                        и изменение списка задач — за отдельную плату.
                     </p>
 
                 </div>
@@ -950,19 +1175,25 @@
                     </h2>
 
                     <p class="contact-description">
-                        Оставьте заявку, чтобы получить доступ к трекеру,
-                        задать вопросы или обсудить индивидуальную настройку
-                        под ваши рабочие задачи.
+                        Напишите мне в Telegram или оставьте заявку через форму —
+                        я отвечу, дам ссылку на тестовый доступ и подскажу,
+                        как всё устроено.
                     </p>
+
+                    <div class="contact-direct">
+                        <a
+                            class="button"
+                            id="telegramDirectLink"
+                            href="https://t.me/your_username"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            Написать в Telegram
+                        </a>
+                    </div>
                 </div>
 
-                <!--
-                    Для обработки заявок необходимо подключить серверный
-                    обработчик POST по адресу /contact или заменить action
-                    на адрес вашего готового обработчика формы.
-                -->
-
-                <form action="/contact" method="POST">
+                <form id="contactForm" novalidate>
 
                     <div class="form-group">
                         <label for="name">Ваше имя</label>
@@ -1003,6 +1234,11 @@
                         Оставить заявку
                     </button>
 
+                    <p class="form-hint">
+                        По кнопке откроется ваш почтовый клиент
+                        с готовым письмом.
+                    </p>
+
                 </form>
 
             </div>
@@ -1021,6 +1257,119 @@
 
         </div>
     </footer>
+
+    <script>
+        // ВАЖНО: замените на свои реальные контакты
+        const CONTACT_EMAIL = "mail@keep-memories.ru";
+        const CONTACT_TELEGRAM = "https://t.me/Lidiia_N";
+
+        // Подставляем ссылку на Telegram
+        const telegramLink = document.getElementById("telegramDirectLink");
+        if (telegramLink) {
+            telegramLink.href = CONTACT_TELEGRAM;
+        }
+
+        // Обработка формы через mailto (работает на статическом GitHub Pages)
+        const form = document.getElementById("contactForm");
+        if (form) {
+            form.addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                const name = document.getElementById("name").value.trim();
+                const contact = document.getElementById("contact-info").value.trim();
+                const message = document.getElementById("message").value.trim();
+
+                if (!name || !contact) {
+                    alert("Пожалуйста, укажите имя и контакт для связи.");
+                    return;
+                }
+
+                const subject = encodeURIComponent("Заявка на трекер времени для турагента");
+                const body = encodeURIComponent(
+                    "Имя: " + name + "\n" +
+                    "Контакт: " + contact + "\n\n" +
+                    "Сообщение:\n" + (message || "(не указано)")
+                );
+
+                window.location.href = "mailto:" + CONTACT_EMAIL +
+                    "?subject=" + subject + "&body=" + body;
+            });
+        }
+
+        // Слайдер
+        const viewport = document.getElementById("sliderViewport");
+        const slides = viewport ? viewport.querySelectorAll(".slide") : [];
+        const prevBtn = document.getElementById("prevSlide");
+        const nextBtn = document.getElementById("nextSlide");
+        const dotsContainer = document.getElementById("sliderDots");
+
+        let currentSlide = 0;
+
+        if (viewport && slides.length && dotsContainer) {
+            slides.forEach(function (_, index) {
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.className = "slider-dot" + (index === 0 ? " active" : "");
+                dot.setAttribute("aria-label", "Слайд " + (index + 1));
+                dot.addEventListener("click", function () {
+                    goToSlide(index);
+                });
+                dotsContainer.appendChild(dot);
+            });
+
+            const dots = dotsContainer.querySelectorAll(".slider-dot");
+
+            function goToSlide(index) {
+                if (index < 0) index = slides.length - 1;
+                if (index >= slides.length) index = 0;
+                currentSlide = index;
+
+                viewport.scrollTo({
+                    left: viewport.clientWidth * index,
+                    behavior: "smooth"
+                });
+
+                updateDots();
+            }
+
+            function updateDots() {
+                dots.forEach(function (dot, i) {
+                    dot.classList.toggle("active", i === currentSlide);
+                });
+            }
+
+            if (prevBtn) {
+                prevBtn.addEventListener("click", function () {
+                    goToSlide(currentSlide - 1);
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener("click", function () {
+                    goToSlide(currentSlide + 1);
+                });
+            }
+
+            let scrollTimeout;
+            viewport.addEventListener("scroll", function () {
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(function () {
+                    const index = Math.round(viewport.scrollLeft / viewport.clientWidth);
+                    if (index !== currentSlide) {
+                        currentSlide = index;
+                        updateDots();
+                    }
+                }, 80);
+            });
+
+            window.addEventListener("resize", function () {
+                viewport.scrollTo({
+                    left: viewport.clientWidth * currentSlide,
+                    behavior: "auto"
+                });
+            });
+        }
+    </script>
 
 </body>
 </html>
